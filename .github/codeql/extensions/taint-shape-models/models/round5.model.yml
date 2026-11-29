@@ -1,0 +1,10 @@
+# Round 5: a control on a made-up external library, and the two namings for wrapper
+# classes that are imported from pkg/round5_services.py.
+extensions:
+  - addsTo:
+      pack: codeql/python-all
+      extensible: sinkModel
+    data:
+      - ["fakelib", "Member[launch].Argument[0]", "command-injection"]
+      - ["pkg.round5_services.StarRunnerC", "Member[run].Argument[1,argv:]", "command-injection"]
+      - ["pkg.round5_services", "Member[StarRunnerD].Instance.Member[run].Argument[1,argv:]", "command-injection"]
