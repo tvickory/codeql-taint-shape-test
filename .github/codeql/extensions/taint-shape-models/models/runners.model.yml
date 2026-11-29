@@ -1,0 +1,11 @@
+# Declares the argv parameter of each spawn wrapper in pkg/round4.py as a command sink.
+# The two rows name their class in the two ways the CodeQL guide documents.
+extensions:
+  - addsTo:
+      pack: codeql/python-all
+      extensible: sinkModel
+    data:
+      # A dotted path ending in a class name: instances of that class.
+      - ["pkg.round4.StarRunnerA", "Member[run].Argument[1,argv:]", "command-injection"]
+      # A module, then the class as its member, then its instances.
+      - ["pkg.round4", "Member[StarRunnerB].Instance.Member[run].Argument[1,argv:]", "command-injection"]
